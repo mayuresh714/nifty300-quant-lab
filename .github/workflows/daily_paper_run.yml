@@ -1,0 +1,39 @@
+name: Daily Nifty 300 Paper-Trading Run
+
+on:
+  schedule:
+    # Runs Mon-Fri at 10:45 UTC (4:15 PM IST, 45 min after NSE close)
+    - cron: '45 10 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  paper-trade:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Refresh NSE data & run daily paper engine
+        run: python src/engine.py --live --refresh
+
+      - name: Verify SHA-256 immutable ledger chain
+        run: python src/ledger.py state/ledger.jsonl
+
+      - name: Commit updated ledger and daily research journal
+        run: |
+          git config user.name "QuantLab Bot"
+          git config user.email "quantlab-bot@users.noreply.github.com"
+          git add state/ledger.jsonl state/portfolio.json journal/
+          git diff --cached --quiet || git commit -m "chore(paper): daily run $(date -u +%Y-%m-%d)"
+          git push

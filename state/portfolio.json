@@ -1,0 +1,252 @@
+{
+  "mode": "LIVE",
+  "started_on": "2026-12-24",
+  "last_run_date": "2026-12-24",
+  "day_number": 1,
+  "strategies": {
+    "S1_MOM_SWING_v1": {
+      "cash": 4609.000000000001,
+      "initial_capital": 25000.0,
+      "open_positions": [
+        {
+          "sym": "ATHERENERG",
+          "entry_date": "2026-12-24",
+          "entry": 2162.1,
+          "last_price": 2162.1,
+          "qty": 2,
+          "days_held": 0,
+          "mae_pct": 0.0,
+          "tp_price": 2226.96,
+          "sl_price": null,
+          "rationale": "6M=+114.8%, vol=0.33x, bbw=41.7p"
+        },
+        {
+          "sym": "LAURUSLABS",
+          "entry_date": "2026-12-24",
+          "entry": 2907.2,
+          "last_price": 2907.2,
+          "qty": 2,
+          "days_held": 0,
+          "mae_pct": 0.0,
+          "tp_price": 2994.42,
+          "sl_price": null,
+          "rationale": "6M=+96.4%, vol=0.64x, bbw=69.0p"
+        },
+        {
+          "sym": "KALYANKJIL",
+          "entry_date": "2026-12-24",
+          "entry": 720.15,
+          "last_price": 720.15,
+          "qty": 8,
+          "days_held": 0,
+          "mae_pct": 0.0,
+          "tp_price": 741.75,
+          "sl_price": null,
+          "rationale": "6M=+93.8%, vol=0.54x, bbw=20.2p"
+        },
+        {
+          "sym": "SAILIFE",
+          "entry_date": "2026-12-24",
+          "entry": 2245.6,
+          "last_price": 2245.6,
+          "qty": 2,
+          "days_held": 0,
+          "mae_pct": 0.0,
+          "tp_price": 2312.97,
+          "sl_price": null,
+          "rationale": "6M=+84.4%, vol=0.77x, bbw=94.0p"
+        }
+      ],
+      "closed_trades": [],
+      "total_fees": 0.0,
+      "total_gross_pnl": 0.0,
+      "total_net_pnl": 0.0,
+      "equity_curve": [
+        {
+          "date": "2026-12-24",
+          "equity": 25000.0
+        }
+      ]
+    },
+    "S2_MOM_TRIGGER_v1": {
+      "cash": 3997.1000000000013,
+      "initial_capital": 25000.0,
+      "open_positions": [
+        {
+          "sym": "PAYTM",
+          "entry_date": "2026-12-24",
+          "entry": 1609.1,
+          "last_price": 1609.1,
+          "qty": 3,
+          "days_held": 0,
+          "mae_pct": 0.0,
+          "tp_price": 1673.46,
+          "sl_price": null,
+          "rationale": "6M=+47.9%, vol=1.69x, bbw=45.6p"
+        },
+        {
+          "sym": "BOSCHLTD",
+          "entry_date": "2026-12-24",
+          "entry": 2935.0,
+          "last_price": 2935.0,
+          "qty": 2,
+          "days_held": 0,
+          "mae_pct": 0.0,
+          "tp_price": 3052.4,
+          "sl_price": null,
+          "rationale": "6M=+47.0%, vol=3.15x, bbw=82.5p"
+        },
+        {
+          "sym": "LAURUSLABS",
+          "entry_date": "2026-12-24",
+          "entry": 2907.2,
+          "last_price": 2907.2,
+          "qty": 2,
+          "days_held": 0,
+          "mae_pct": 0.0,
+          "tp_price": 3023.49,
+          "sl_price": null,
+          "rationale": "6M=+96.4%, vol=0.64x, bbw=69.0p"
+        },
+        {
+          "sym": "SAILIFE",
+          "entry_date": "2026-12-24",
+          "entry": 2245.6,
+          "last_price": 2245.6,
+          "qty": 2,
+          "days_held": 0,
+          "mae_pct": 0.0,
+          "tp_price": 2335.42,
+          "sl_price": null,
+          "rationale": "6M=+84.4%, vol=0.77x, bbw=94.0p"
+        }
+      ],
+      "closed_trades": [],
+      "total_fees": 0.0,
+      "total_gross_pnl": 0.0,
+      "total_net_pnl": 0.0,
+      "equity_curve": [
+        {
+          "date": "2026-12-24",
+          "equity": 25000.0
+        }
+      ]
+    },
+    "S3_MOM_SL_CTRL_v1": {
+      "cash": 4609.000000000001,
+      "initial_capital": 25000.0,
+      "open_positions": [
+        {
+          "sym": "ATHERENERG",
+          "entry_date": "2026-12-24",
+          "entry": 2162.1,
+          "last_price": 2162.1,
+          "qty": 2,
+          "days_held": 0,
+          "mae_pct": 0.0,
+          "tp_price": 2226.96,
+          "sl_price": 2053.99,
+          "rationale": "6M=+114.8%, vol=0.33x, bbw=41.7p"
+        },
+        {
+          "sym": "LAURUSLABS",
+          "entry_date": "2026-12-24",
+          "entry": 2907.2,
+          "last_price": 2907.2,
+          "qty": 2,
+          "days_held": 0,
+          "mae_pct": 0.0,
+          "tp_price": 2994.42,
+          "sl_price": 2761.84,
+          "rationale": "6M=+96.4%, vol=0.64x, bbw=69.0p"
+        },
+        {
+          "sym": "KALYANKJIL",
+          "entry_date": "2026-12-24",
+          "entry": 720.15,
+          "last_price": 720.15,
+          "qty": 8,
+          "days_held": 0,
+          "mae_pct": 0.0,
+          "tp_price": 741.75,
+          "sl_price": 684.14,
+          "rationale": "6M=+93.8%, vol=0.54x, bbw=20.2p"
+        },
+        {
+          "sym": "SAILIFE",
+          "entry_date": "2026-12-24",
+          "entry": 2245.6,
+          "last_price": 2245.6,
+          "qty": 2,
+          "days_held": 0,
+          "mae_pct": 0.0,
+          "tp_price": 2312.97,
+          "sl_price": 2133.32,
+          "rationale": "6M=+84.4%, vol=0.77x, bbw=94.0p"
+        }
+      ],
+      "closed_trades": [],
+      "total_fees": 0.0,
+      "total_gross_pnl": 0.0,
+      "total_net_pnl": 0.0,
+      "equity_curve": [
+        {
+          "date": "2026-12-24",
+          "equity": 25000.0
+        }
+      ]
+    },
+    "S4_FO_DUAL_v1": {
+      "cash": 0.0,
+      "initial_capital": 25000.0,
+      "open_positions": [
+        {
+          "sym": "CUMMINSIND",
+          "entry_date": "2026-12-24",
+          "entry": 4253.4,
+          "last_price": 4253.4,
+          "leg_notional": 6250.0,
+          "days_held": 0,
+          "sl_l": 4040.73,
+          "sl_s": 4466.07,
+          "long_open": true,
+          "short_open": true,
+          "realized_pct": 0.0,
+          "best_ext": 4253.4,
+          "rationale": "F&O proven=True, sq=True, rv20=19.0%"
+        },
+        {
+          "sym": "NATIONALUM",
+          "entry_date": "2026-12-24",
+          "entry": 291.85,
+          "last_price": 291.85,
+          "leg_notional": 6250.0,
+          "days_held": 0,
+          "sl_l": 277.26,
+          "sl_s": 306.44,
+          "long_open": true,
+          "short_open": true,
+          "realized_pct": 0.0,
+          "best_ext": 291.85,
+          "rationale": "F&O proven=True, sq=True, rv20=28.0%"
+        }
+      ],
+      "closed_trades": [],
+      "total_fees": 0.0,
+      "total_gross_pnl": 0.0,
+      "total_net_pnl": 0.0,
+      "equity_curve": [
+        {
+          "date": "2026-12-24",
+          "equity": 25000.0
+        }
+      ]
+    }
+  },
+  "lessons": [
+    {
+      "date": "2026-12-24",
+      "note": "HOLDING/MONITORING: 14 active positions across 4 strategies. Nifty regime=BULL (>200DMA)."
+    }
+  ]
+}
