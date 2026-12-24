@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nifty 300 Quant Paper-Trading Lab — Live Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-2: #192030;
+      --border: #253046;
+      --text: #edf2f7;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 20px 16px 48px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 18px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .pill { font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-family: var(--mono); }
+    .pill.ok { color: var(--green); border-color: rgba(34,197,94,.4); background: rgba(34,197,94,.1); }
+    .pill.accent { color: var(--accent); border-color: rgba(56,189,248,.4); background: rgba(56,189,248,.1); }
+    h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 4px 0 0; font-size: 13px; max-width: 680px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    @media (max-width: 820px) { .grid-4 { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) { .grid-4 { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 15px; }
+    .kpi-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .kpi-val { font-size: 22px; font-weight: 700; font-family: var(--mono); margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .pos { color: var(--green); } .neg { color: var(--red); } .warn { color: var(--amber); }
+    nav.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); overflow-x: auto; margin-bottom: 16px; }
+    .tab { background: none; border: none; border-bottom: 2px solid transparent; color: var(--muted); padding: 10px 14px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .tab.active { color: var(--text); border-bottom-color: var(--accent); }
+    .panel { display: none; } .panel.active { display: block; }
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--surface-2); color: var(--muted); font-weight: 600; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--mono); }
+    .btn { background: var(--accent); color: #06121c; border: none; border-radius: 7px; padding: 8px 13px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .btn.ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    input, select, textarea { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; font-size: 13px; width: 100%; font-family: inherit; }
+    .note { padding: 11px 13px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); font-size: 12.5px; margin-bottom: 8px; }
+    .exp-badge { font-size: 10px; font-family: var(--mono); padding: 2px 7px; border-radius: 999px; font-weight: 700; }
+    .exp-PROVEN { background: rgba(34,197,94,.18); color: var(--green); }
+    .exp-RUNNING { background: rgba(56,189,248,.18); color: var(--accent); }
+    .exp-REJECTED { background: rgba(239,68,68,.18); color: var(--red); }
+    footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="pill-row">
+          <span class="pill accent">Nifty 300 · 200 F&amp;O</span>
+          <span class="pill ok" id="pill-ledger">SHA-256 Loading…</span>
+          <span class="pill" id="pill-storage">Storage…</span>
+          <span class="pill">Auto-Run: Mon–Fri 4:15 PM IST</span>
+        </div>
+        <h1>Nifty 300 Quant Paper-Trading Lab</h1>
+        <p class="sub">Auditable live forward-testing environment with 4 competing A/B strategies, exact Indian NSE fee &amp; CDSL ₹15.93 DP model, daily post-mortem experiments, and cryptographically hash-chained trade ledger.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn ghost" href="https://github.com/mayuresh714/nifty300-quant-lab" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        <button class="btn" id="btn-refresh">Refresh Data</button>
+      </div>
+    </header>
+
+    <section class="grid-4">
+      <div class="card">
+        <div class="kpi-lbl">Total Paper Equity</div>
+        <div class="kpi-val" id="k-eq">₹1,00,000.00</div>
+        <div class="kpi-sub" id="k-eq-sub">Start: ₹1,00,000</div>
+      </div>
+      <div class="card">
+        <div class="kpi-lbl">Live Day / Last Run</div>
+        <div class="kpi-val" id="k-day">Day 1</div>
+        <div class="kpi-sub" id="k-date">—</div>
+      </div>
+      <div class="card">
+        <div class="kpi-lbl">Open / Closed Trades</div>
+        <div class="kpi-val" id="k-trades">—</div>
+        <div class="kpi-sub">4 parallel ₹25k strategies</div>
+      </div>
+      <div class="card">
+        <div class="kpi-lbl">Cumulative Fees Paid</div>
+        <div class="kpi-val warn" id="k-fees">₹0.00</div>
+        <div class="kpi-sub" id="k-fee-sub">STT + Stamp + GST + ₹15.93 DP</div>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-t="overview">Overview &amp; A/B Strategies</button>
+      <button class="tab" data-t="positions">Positions &amp; Trades</button>
+      <button class="tab" data-t="experiments">Experiments &amp; Learnings</button>
+      <button class="tab" data-t="fees">NSE Fee &amp; DP Lab</button>
+      <button class="tab" data-t="ledger">SHA-256 Audit Ledger</button>
+    </nav>
+
+    <!-- OVERVIEW -->
+    <section id="t-overview" class="panel active">
+      <div class="grid-4" id="strat-cards"></div>
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <strong>Live Equity Curve (₹)</strong>
+            <span class="kpi-sub">vs ₹1,00,000 baseline</span>
+          </div>
+          <div id="chart-live"></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <strong>7-Day Sandbox Replay Proof</strong>
+            <span class="kpi-sub pos">2026-12-15 → 2026-12-23 (+1.14%)</span>
+          </div>
+          <div id="chart-sandbox"></div>
+          <div class="kpi-sub" style="margin-top:6px">Isolated dry-run showing real turnover: fees (₹541.38) ate <strong>30.3%</strong> of gross profit — led to Experiment <code>EXP-001</code> &amp; <code>EXP-002</code>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSITIONS -->
+    <section id="t-positions" class="panel">
+      <h3 style="margin:0 0 10px;font-size:15px">Active Open Positions</h3>
+      <div class="tbl-wrap" style="margin-bottom:18px">
+        <table>
+          <thead><tr><th>Strategy</th><th>Stock</th><th>Entry Date</th><th class="num">Entry (₹)</th><th class="num">Last (₹)</th><th class="num">Unrl %</th><th class="num">MAE %</th><th>TP / SL</th><th class="num">Days</th></tr></thead>
+          <tbody id="open-body"></tbody>
+        </table>
+      </div>
+      <h3 style="margin:0 0 10px;font-size:15px">Closed Live Trades</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Strategy</th><th>Stock</th><th>Exit</th><th>Reason</th><th class="num">Days</th><th class="num">Gross (₹)</th><th class="num">Fees (₹)</th><th class="num">Net (₹)</th></tr></thead>
+          <tbody id="closed-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- EXPERIMENTS -->
+    <section id="t-experiments" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 12px;font-size:15px">Hypothesis &amp; Experiment Log (Vercel Blob)</h3>
+          <div id="exp-list"></div>
+          <div style="border-top:1px solid var(--border);margin-top:14px;padding-top:14px">
+            <strong style="font-size:13px">Log New Experiment / Run Trigger (Admin)</strong>
+            <div style="display:grid;gap:8px;margin-top:8px">
+              <input id="adm-key" type="password" placeholder="LAB_ADMIN_KEY (required for writes)" />
+              <textarea id="exp-hyp" rows="2" placeholder="Hypothesis (e.g., Widening TP to +5% lowers DP fee drag below 15%)"></textarea>
+              <input id="exp-act" placeholder="Action / Test Plan" />
+              <div style="display:flex;gap:8px">
+                <select id="exp-status" style="max-width:140px"><option>RUNNING</option><option>TESTING</option><option>PROVEN</option><option>REJECTED</option></select>
+                <button class="btn" id="btn-save-exp">Save Experiment</button>
+                <button class="btn ghost" id="btn-run-now">Trigger Daily Run</button>
+              </div>
+              <div id="adm-msg" class="kpi-sub"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 12px;font-size:15px">Automated Daily Post-Mortem Notes</h3>
+          <div id="lesson-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEE LAB -->
+    <section id="t-fees" class="panel">
+      <div class="card" style="margin-bottom:14px">
+        <h3 style="margin:0 0 10px;font-size:15px">Interactive NSE Cost &amp; Break-Even Calculator</h3>
+        <div class="grid-4" style="margin-bottom:12px">
+          <label class="kpi-lbl">Trade Capital (₹)<input id="f-cap" type="number" value="5000" min="100" step="100" style="margin-top:4px" /></label>
+          <label class="kpi-lbl">Gross Profit Target (%)<input id="f-tgt" type="number" value="3" min="0.5" max="30" step="0.5" style="margin-top:4px" /></label>
+          <label class="kpi-lbl">Execution Mode<select id="f-mode" style="margin-top:4px"><option value="CNC">CNC Delivery (incl. ₹15.93 DP)</option><option value="MIS">MIS Intraday</option><option value="FUT">Stock Futures</option></select></label>
+          <div class="kpi-lbl">Result<div id="f-out" class="kpi-val pos" style="font-size:18px;margin-top:8px">—</div></div>
+        </div>
+        <div id="f-detail" class="kpi-sub mono"></div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th class="num">Position Size (₹)</th><th class="num">CNC Fees (₹)</th><th class="num">CNC Break-Even %</th><th class="num">DP Charge (₹)</th><th class="num">MIS BE %</th><th class="num">FUT BE %</th></tr></thead>
+          <tbody id="fee-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- LEDGER -->
+    <section id="t-ledger" class="panel">
+      <div class="card" style="margin-bottom:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <strong id="l-status">Verifying SHA-256 chain…</strong>
+          <div class="kpi-sub mono" id="l-head">Head hash: —</div>
+        </div>
+        <button class="btn ghost" id="btn-verify">Re-Verify Chain</button>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th class="num">Seq</th><th>Date</th><th>Event</th><th>Details</th><th>SHA-256 Hash</th></tr></thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>Built for transparent quantitative experimentation · <code>Asia/Kolkata</code> scheduled Vercel runner + Vercel Blob persistence.</span>
+      <span>Educational paper-trading lab only — not investment advice.</span>
+    </footer>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const fmtRs = n => `₹${Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const STRAT_META = {
+      S1_MOM_SWING_v1: "Meta-Filter · +3%/20d · No SL",
+      S2_MOM_TRIGGER_v1: "Trigger (Vol/Hi/Sq) · +4%/20d",
+      S3_MOM_SL_CTRL_v1: "Control A/B of S1 · -5% SL",
+      S4_FO_DUAL_v1: "F&O Dual-SL 5%/60d · Trail 10%",
+    };
+
+    function drawLineChart(elId, points, baseline, color) {
+      if (!points || points.length === 0) {
+        $(elId).innerHTML = `<div class="kpi-sub">Waiting for data…</div>`; return;
+      }
+      const W = 520, H = 185, p = { l: 58, r: 16, t: 14, b: 28 };
+      const vals = points.map(x => x.equity).concat([baseline]);
+      let min = Math.min(...vals), max = Math.max(...vals);
+      const pad = Math.max((max - min) * 0.25, 250);
+      min -= pad; max += pad;
+      const sx = i => points.length === 1 ? (p.l + W - p.r) / 2 : p.l + (i / (points.length - 1)) * (W - p.l - p.r);
+      const sy = v => H - p.b - ((v - min) / (max - min)) * (H - p.t - p.b);
+      const d = points.map((pt, i) => `${i === 0 ? "M" : "L"}${sx(i).toFixed(1)},${sy(pt.equity).toFixed(1)}`).join(" ");
+      const dots = points.map((pt, i) => `<circle cx="${sx(i).toFixed(1)}" cy="${sy(pt.equity).toFixed(1)}" r="3.5" fill="${color}"><title>${pt.date}: ${fmtRs(pt.equity)}</title></circle>`).join("");
+      const by = sy(baseline);
+      $(elId).innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">
+        <line x1="${p.l}" y1="${by}" x2="${W - p.r}" y2="${by}" stroke="#475569" stroke-dasharray="3,3"/>
+        <text x="${p.l - 6}" y="${by + 4}" fill="#94a3b8" font-size="10" text-anchor="end">₹1,00k</text>
+        <text x="${p.l - 6}" y="${p.t + 8}" fill="#94a3b8" font-size="10" text-anchor="end">${Math.round(max).toLocaleString("en-IN")}</text>
+        <text x="${p.l - 6}" y="${H - p.b}" fill="#94a3b8" font-size="10" text-anchor="end">${Math.round(min).toLocaleString("en-IN")}</text>
+        ${points.length > 1 ? `<path d="${d}" fill="none" stroke="${color}" stroke-width="2.2"/>` : ""}
+        ${dots}
+        <text x="${p.l}" y="${H - 6}" fill="#94a3b8" font-size="10">${points[0].date}</text>
+        <text x="${W - p.r}" y="${H - 6}" fill="#94a3b8" font-size="10" text-anchor="end">${points[points.length - 1].date}</text>
+      </svg>`;
+    }
+
+    function combineEquityCurve(port) {
+      const sids = Object.keys(port.strategies);
+      const len = port.strategies[sids[0]]?.equity_curve?.length || 0;
+      const out = [];
+      for (let i = 0; i < len; i++) {
+        let sum = 0, dt = "";
+        for (const sid of sids) {
+          const pt = port.strategies[sid].equity_curve[i];
+          if (pt) { sum += pt.equity; dt = pt.date; }
+        }
+        out.push({ date: dt, equity: Math.round(sum * 100) / 100 });
+      }
+      return out;
+    }
+
+    function calcFeeClient(cap, tgtPct, mode) {
+      const sell = cap * (1 + tgtPct / 100);
+      const turn = cap + sell;
+      const sebi = turn * (10 / 1e7);
+      let brok = 0, stt = 0, ex = 0, stamp = 0, dp = 0;
+      if (mode === "CNC") { stt = 0.001 * turn; ex = turn * 0.0000297; stamp = cap * 0.00015; dp = 15.93; }
+      else if (mode === "MIS") { brok = Math.min(20, cap * 0.0003) + Math.min(20, sell * 0.0003); stt = sell * 0.00025; ex = turn * 0.0000297; stamp = cap * 0.00003; }
+      else { brok = Math.min(20, cap * 0.0003) + Math.min(20, sell * 0.0003); stt = sell * 0.0002; ex = turn * 0.0000173; stamp = cap * 0.00002; }
+      const gst = 0.18 * (brok + ex + sebi);
+      const slip = turn * 0.0005;
+      const fees = brok + stt + ex + sebi + stamp + gst + dp + slip;
+      const gross = sell - cap;
+      const net = gross - fees;
+      const bePct = (fees / cap) * 100;
+      return { fees, gross, net, bePct, dp, stt, slip };
+    }
+
+    function updateFeeCalc() {
+      const cap = Math.max(100, parseFloat($("f-cap").value) || 5000);
+      const tgt = parseFloat($("f-tgt").value) || 3;
+      const mode = $("f-mode").value;
+      const r = calcFeeClient(cap, tgt, mode);
+      $("f-out").textContent = `${r.net >= 0 ? "+" : ""}${fmtRs(r.net)}`;
+      $("f-out").className = `kpi-val ${r.net >= 0 ? "pos" : "neg"}`;
+      $("f-out").style.fontSize = "18px";
+      $("f-detail").textContent = `Gross: ${fmtRs(r.gross)} | Total Fees: ${fmtRs(r.fees)} (Break-even: ${r.bePct.toFixed(2)}%) · STT ₹${r.stt.toFixed(2)} · DP ₹${r.dp.toFixed(2)} · Slip ₹${r.slip.toFixed(2)}`;
+    }
+
+    async function loadState() {
+      const res = await fetch("/api/state", { cache: "no-store" });
+      const data = await res.json();
+      const port = data.portfolio;
+      const curve = combineEquityCurve(port);
+      const curEq = curve.length ? curve[curve.length - 1].equity : 100000;
+      const diff = curEq - 100000;
+      $("k-eq").textContent = fmtRs(curEq);
+      $("k-eq-sub").innerHTML = `<span class="${diff >= 0 ? "pos" : "neg"}">${diff >= 0 ? "+" : ""}${fmtRs(diff)} (${(diff / 1000).toFixed(2)}%)</span>`;
+      $("k-day").textContent = `Day ${port.day_number || 1}`;
+      $("k-date").textContent = `Last run: ${port.last_run_date || "—"}`;
+
+      let totOpen = 0, totClosed = 0, totFees = 0;
+      const sids = Object.keys(port.strategies);
+      $("strat-cards").innerHTML = sids.map(sid => {
+        const s = port.strategies[sid];
+        const eq = s.equity_curve?.length ? s.equity_curve[s.equity_curve.length - 1].equity : s.initial_capital;
+        const rp = ((eq / s.initial_capital) - 1) * 100;
+        totOpen += s.open_positions.length;
+        totClosed += s.closed_trades.length;
+        totFees += s.total_fees || 0;
+        return `<div class="card">
+          <div class="kpi-lbl mono">${sid}</div>
+          <div class="kpi-val" style="font-size:18px">${fmtRs(eq)}</div>
+          <div class="kpi-sub"><span class="${rp >= 0 ? "pos" : "neg"}">${rp >= 0 ? "+" : ""}${rp.toFixed(2)}%</span> · Open ${s.open_positions.length} · Closed ${s.closed_trades.length} · Fees ₹${(s.total_fees || 0).toFixed(0)}</div>
+          <div class="kpi-sub" style="margin-top:4px">${STRAT_META[sid] || ""}</div>
+        </div>`;
+      }).join("");
+
+      $("k-trades").textContent = `${totOpen} / ${totClosed}`;
+      $("k-fees").textContent = fmtRs(totFees);
+      $("pill-ledger").textContent = data.ledgerStatus.ok ? `✓ SHA-256 Verified (${data.ledgerStatus.count})` : "✗ Chain Error";
+      $("pill-storage").textContent = data.blobConnected ? "Vercel Blob: Connected" : "Seed Snapshot Mode";
+
+      drawLineChart("chart-live", curve, 100000, "#38bdf8");
+      if (data.sandbox) drawLineChart("chart-sandbox", combineEquityCurve(data.sandbox), 100000, "#22c55e");
+
+      // Open & Closed
+      const openRows = [], closedRows = [];
+      for (const sid of sids) {
+        const s = port.strategies[sid];
+        for (const p of s.open_positions) {
+          const isFo = sid === "S4_FO_DUAL_v1";
+          const ur = isFo ? (p.realized_pct + (p.long_open ? (p.last_price / p.entry - 1) * 100 : 0) + (p.short_open ? (1 - p.last_price / p.entry) * 100 : 0)) : ((p.last_price / p.entry - 1) * 100);
+          openRows.push(`<tr><td class="mono">${sid}</td><td><strong>${p.sym}</strong></td><td class="mono">${p.entry_date}</td><td class="num">${p.entry.toFixed(2)}</td><td class="num">${p.last_price.toFixed(2)}</td><td class="num ${ur >= 0 ? "pos" : "neg"}">${ur >= 0 ? "+" : ""}${ur.toFixed(2)}%</td><td class="num">${isFo ? "—" : (p.mae_pct ?? 0).toFixed(2) + "%"}</td><td class="mono">${isFo ? `L:${p.sl_l} S:${p.sl_s}` : `TP:${p.tp_price}${p.sl_price ? " SL:" + p.sl_price : ""}`}</td><td class="num">${p.days_held}</td></tr>`);
+        }
+        for (const t of s.closed_trades) {
+          closedRows.push(`<tr><td class="mono">${sid}</td><td><strong>${t.sym}</strong></td><td class="mono">${t.exit_date}</td><td class="mono">${t.reason}</td><td class="num">${t.days_held}</td><td class="num">${t.gross_pnl.toFixed(2)}</td><td class="num warn">${t.fees.toFixed(2)}</td><td class="num ${t.net_pnl >= 0 ? "pos" : "neg"}"><strong>${t.net_pnl >= 0 ? "+" : ""}${t.net_pnl.toFixed(2)}</strong></td></tr>`);
+        }
+      }
+      $("open-body").innerHTML = openRows.join("") || `<tr><td colspan="9" class="kpi-sub">No open positions</td></tr>`;
+      $("closed-body").innerHTML = closedRows.join("") || `<tr><td colspan="8" class="kpi-sub">No live trades closed yet — Day 1 opened on 2026-12-24 (NSE holiday Dec 25; Day 2 resumes Mon Dec 28).</td></tr>`;
+
+      // Experiments & Lessons
+      $("exp-list").innerHTML = (data.experiments || []).map(e => `<div class="note">
+        <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px">
+          <span class="mono"><strong>${e.id}</strong> · ${e.date}</span>
+          <span class="exp-badge exp-${e.status}">${e.status}</span>
+        </div>
+        <div>${e.hypothesis}</div>
+        ${e.action ? `<div class="kpi-sub" style="margin-top:4px">Action: ${e.action}</div>` : ""}
+      </div>`).join("");
+
+      $("lesson-list").innerHTML = [...(port.lessons || [])].reverse().map(l => `<div class="note"><div class="mono kpi-sub">${l.date}</div><div>${l.note}</div></div>`).join("") || `<div class="kpi-sub">No lessons recorded yet.</div>`;
+
+      // Fee Table
+      $("fee-table-body").innerHTML = (data.feeTable || []).map(r => `<tr>
+        <td class="num">₹${r.size.toLocaleString("en-IN")}</td>
+        <td class="num">₹${r.cnc_cost.toFixed(2)}</td>
+        <td class="num ${r.cnc_pct > 1 ? "neg" : "pos"}"><strong>${r.cnc_pct.toFixed(2)}%</strong></td>
+        <td class="num">₹${r.dp_charge.toFixed(2)}</td>
+        <td class="num">${r.mis_pct.toFixed(2)}%</td>
+        <td class="num">${r.fut_pct.toFixed(2)}%</td>
+      </tr>`).join("");
+      updateFeeCalc();
+    }
+
+    async function loadLedger() {
+      const res = await fetch("/api/ledger", { cache: "no-store" });
+      const d = await res.json();
+      $("l-status").textContent = d.message;
+      $("l-status").className = d.ok ? "pos" : "neg";
+      $("l-head").textContent = `Source: ${d.source} · Head SHA-256: ${d.headHash || "—"}`;
+      $("ledger-body").innerHTML = (d.records || []).map(r => `<tr>
+        <td class="num">${r.seq}</td>
+        <td class="mono">${r.run_date}</td>
+        <td class="mono"><strong>${r.event}</strong></td>
+        <td>${r.payload?.sym ? `${r.payload.strategy} · ${r.payload.sym} @ ₹${r.payload.entry ?? ""}` : r.payload?.id ? `${r.payload.id}: ${(r.payload.hypothesis || "").slice(0, 70)}` : r.payload?.total_equity ? `MTM Equity ${fmtRs(r.payload.total_equity)}` : "—"}</td>
+        <td class="mono" style="font-size:11px;color:#94a3b8" title="${r.hash}">${r.hash.slice(0, 16)}…</td>
+      </tr>`).join("");
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "t-" + btn.dataset.t));
+      if (btn.dataset.t === "ledger") loadLedger();
+    }));
+    $("btn-refresh").addEventListener("click", () => { loadState(); loadLedger(); });
+    $("btn-verify").addEventListener("click", loadLedger);
+    ["f-cap", "f-tgt", "f-mode"].forEach(id => $(id).addEventListener("input", updateFeeCalc));
+
+    $("btn-save-exp").addEventListener("click", async () => {
+      const key = $("adm-key").value.trim();
+      const res = await fetch("/api/experiment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-lab-key": key },
+        body: JSON.stringify({ hypothesis: $("exp-hyp").value, action: $("exp-act").value, status: $("exp-status").value }),
+      });
+      const j = await res.json();
+      $("adm-msg").textContent = res.ok ? `Saved ${j.experiment.id} to Blob + SHA-256 ledger!` : `Error: ${j.error}`;
+      if (res.ok) { $("exp-hyp").value = ""; $("exp-act").value = ""; loadState(); }
+    });
+
+    $("btn-run-now").addEventListener("click", async () => {
+      const key = $("adm-key").value.trim();
+      $("adm-msg").textContent = "Running daily paper check…";
+      const res = await fetch("/api/run-now", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-lab-key": key },
+        body: JSON.stringify({ force: false }),
+      });
+      const j = await res.json();
+      $("adm-msg").textContent = res.ok ? (j.skipped ? `Skipped: ${j.reason}` : `Day ${j.day_number} done! Eq: ${fmtRs(j.total_equity)}`) : `Error: ${j.error}`;
+      if (res.ok) loadState();
+    });
+
+    loadState();
+  </script>
+</body>
+</html>

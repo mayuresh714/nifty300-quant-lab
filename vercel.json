@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/cron/daily-run.js": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }],
+      "maxDuration": 300
+    },
+    "api/run-now.js": {
+      "maxDuration": 300
+    }
+  },
+  "schedules": {
+    "daily-nifty300-paper-run": {
+      "schedule": "15 16 * * 1-5",
+      "timezone": "Asia/Kolkata",
+      "function": "api/cron/daily-run"
+    }
+  }
+}

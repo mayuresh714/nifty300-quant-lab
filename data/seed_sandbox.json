@@ -1,0 +1,923 @@
+{
+  "mode": "SANDBOX_REPLAY",
+  "started_on": "2026-12-15",
+  "last_run_date": "2026-12-23",
+  "day_number": 7,
+  "strategies": {
+    "S1_MOM_SWING_v1": {
+      "cash": 5339.4687,
+      "initial_capital": 25000.0,
+      "open_positions": [
+        {
+          "sym": "LAURUSLABS",
+          "entry_date": "2026-12-15",
+          "entry": 2826.5,
+          "last_price": 2881.3,
+          "qty": 2,
+          "days_held": 6,
+          "mae_pct": -6.02,
+          "tp_price": 2911.3,
+          "sl_price": null,
+          "rationale": "6M=+102.8%, vol=0.75x, bbw=89.7p"
+        },
+        {
+          "sym": "ATHERENERG",
+          "entry_date": "2026-12-18",
+          "entry": 2200.1,
+          "last_price": 2159.9,
+          "qty": 2,
+          "days_held": 3,
+          "mae_pct": -4.55,
+          "tp_price": 2266.1,
+          "sl_price": null,
+          "rationale": "6M=+122.2%, vol=1.75x, bbw=31.0p"
+        },
+        {
+          "sym": "KALYANKJIL",
+          "entry_date": "2026-12-18",
+          "entry": 725.8,
+          "last_price": 715.9,
+          "qty": 8,
+          "days_held": 3,
+          "mae_pct": -6.31,
+          "tp_price": 747.57,
+          "sl_price": null,
+          "rationale": "6M=+90.3%, vol=1.27x, bbw=48.4p"
+        },
+        {
+          "sym": "SAILIFE",
+          "entry_date": "2026-12-23",
+          "entry": 2217.9,
+          "last_price": 2217.9,
+          "qty": 2,
+          "days_held": 0,
+          "mae_pct": 0.0,
+          "tp_price": 2284.44,
+          "sl_price": null,
+          "rationale": "6M=+84.5%, vol=1.42x, bbw=92.9p"
+        }
+      ],
+      "closed_trades": [
+        {
+          "strategy": "S1_MOM_SWING_v1",
+          "sym": "ATHERENERG",
+          "entry_date": "2026-12-15",
+          "exit_date": "2026-12-17",
+          "days_held": 2,
+          "entry": 2061.0,
+          "exit": 2122.83,
+          "qty": 3,
+          "reason": "TP_HIT",
+          "mae_pct": -1.64,
+          "gross_pnl": 185.49,
+          "fees": 36.14,
+          "fee_pct": 0.584,
+          "net_pnl": 149.35,
+          "net_pct": 2.42,
+          "fee_detail": {
+            "mode": "CNC",
+            "buy_value": 6183.0,
+            "sell_value": 6368.49,
+            "brokerage": 0.0,
+            "stt": 12.5515,
+            "exchange_txn": 0.3728,
+            "sebi": 0.0126,
+            "stamp_duty": 0.9274,
+            "gst": 0.0694,
+            "dp_charge": 15.93,
+            "slippage": 6.2757,
+            "statutory_and_broker": 29.8637,
+            "total_cost": 36.1394,
+            "total_pct_of_buy": 0.5845
+          }
+        },
+        {
+          "strategy": "S1_MOM_SWING_v1",
+          "sym": "SAILIFE",
+          "entry_date": "2026-12-15",
+          "exit_date": "2026-12-17",
+          "days_held": 2,
+          "entry": 2076.3,
+          "exit": 2138.59,
+          "qty": 3,
+          "reason": "TP_HIT",
+          "mae_pct": -1.47,
+          "gross_pnl": 186.87,
+          "fees": 36.29,
+          "fee_pct": 0.583,
+          "net_pnl": 150.58,
+          "net_pct": 2.42,
+          "fee_detail": {
+            "mode": "CNC",
+            "buy_value": 6228.9,
+            "sell_value": 6415.77,
+            "brokerage": 0.0,
+            "stt": 12.6447,
+            "exchange_txn": 0.3755,
+            "sebi": 0.0126,
+            "stamp_duty": 0.9343,
+            "gst": 0.0699,
+            "dp_charge": 15.93,
+            "slippage": 6.3223,
+            "statutory_and_broker": 29.967,
+            "total_cost": 36.2893,
+            "total_pct_of_buy": 0.5826
+          }
+        },
+        {
+          "strategy": "S1_MOM_SWING_v1",
+          "sym": "KALYANKJIL",
+          "entry_date": "2026-12-15",
+          "exit_date": "2026-12-18",
+          "days_held": 3,
+          "entry": 706.5,
+          "exit": 727.7,
+          "qty": 8,
+          "reason": "TP_HIT",
+          "mae_pct": -1.76,
+          "gross_pnl": 169.6,
+          "fees": 34.4,
+          "fee_pct": 0.609,
+          "net_pnl": 135.2,
+          "net_pct": 2.39,
+          "fee_detail": {
+            "mode": "CNC",
+            "buy_value": 5652.0,
+            "sell_value": 5821.6,
+            "brokerage": 0.0,
+            "stt": 11.4736,
+            "exchange_txn": 0.3408,
+            "sebi": 0.0115,
+            "stamp_duty": 0.8478,
+            "gst": 0.0634,
+            "dp_charge": 15.93,
+            "slippage": 5.7368,
+            "statutory_and_broker": 28.6671,
+            "total_cost": 34.4039,
+            "total_pct_of_buy": 0.6087
+          }
+        },
+        {
+          "strategy": "S1_MOM_SWING_v1",
+          "sym": "ATHERENERG",
+          "entry_date": "2026-12-17",
+          "exit_date": "2026-12-18",
+          "days_held": 1,
+          "entry": 2175.0,
+          "exit": 2240.25,
+          "qty": 2,
+          "reason": "TP_HIT",
+          "mae_pct": -1.68,
+          "gross_pnl": 130.5,
+          "fees": 30.15,
+          "fee_pct": 0.693,
+          "net_pnl": 100.35,
+          "net_pct": 2.31,
+          "fee_detail": {
+            "mode": "CNC",
+            "buy_value": 4350.0,
+            "sell_value": 4480.5,
+            "brokerage": 0.0,
+            "stt": 8.8305,
+            "exchange_txn": 0.2623,
+            "sebi": 0.0088,
+            "stamp_duty": 0.6525,
+            "gst": 0.0488,
+            "dp_charge": 15.93,
+            "slippage": 4.4153,
+            "statutory_and_broker": 25.7329,
+            "total_cost": 30.1482,
+            "total_pct_of_buy": 0.6931
+          }
+        },
+        {
+          "strategy": "S1_MOM_SWING_v1",
+          "sym": "SAILIFE",
+          "entry_date": "2026-12-17",
+          "exit_date": "2026-12-23",
+          "days_held": 4,
+          "entry": 2157.0,
+          "exit": 2221.71,
+          "qty": 2,
+          "reason": "TP_HIT",
+          "mae_pct": -4.87,
+          "gross_pnl": 129.42,
+          "fees": 30.03,
+          "fee_pct": 0.696,
+          "net_pnl": 99.39,
+          "net_pct": 2.3,
+          "fee_detail": {
+            "mode": "CNC",
+            "buy_value": 4314.0,
+            "sell_value": 4443.42,
+            "brokerage": 0.0,
+            "stt": 8.7574,
+            "exchange_txn": 0.2601,
+            "sebi": 0.0088,
+            "stamp_duty": 0.6471,
+            "gst": 0.0484,
+            "dp_charge": 15.93,
+            "slippage": 4.3787,
+            "statutory_and_broker": 25.6518,
+            "total_cost": 30.0305,
+            "total_pct_of_buy": 0.6961
+          }
+        }
+      ],
+      "total_fees": 167.0113,
+      "total_gross_pnl": 801.8800000000001,
+      "total_net_pnl": 634.8687000000002,
+      "equity_curve": [
+        {
+          "date": "2026-12-15",
+          "equity": 25000.0
+        },
+        {
+          "date": "2026-12-16",
+          "equity": 24586.6
+        },
+        {
+          "date": "2026-12-17",
+          "equity": 25140.93
+        },
+        {
+          "date": "2026-12-18",
+          "equity": 25232.48
+        },
+        {
+          "date": "2026-12-21",
+          "equity": 24930.88
+        },
+        {
+          "date": "2026-12-22",
+          "equity": 25246.08
+        },
+        {
+          "date": "2026-12-23",
+          "equity": 25584.87
+        }
+      ]
+    },
+    "S2_MOM_TRIGGER_v1": {
+      "cash": 3086.8909000000003,
+      "initial_capital": 25000.0,
+      "open_positions": [
+        {
+          "sym": "SONACOMS",
+          "entry_date": "2026-12-15",
+          "entry": 999.0,
+          "last_price": 978.8,
+          "qty": 6,
+          "days_held": 6,
+          "mae_pct": -3.76,
+          "tp_price": 1038.96,
+          "sl_price": null,
+          "rationale": "6M=+68.9%, vol=1.91x, bbw=74.6p"
+        },
+        {
+          "sym": "PPLPHARMA",
+          "entry_date": "2026-12-15",
+          "entry": 272.76,
+          "last_price": 271.09,
+          "qty": 22,
+          "days_held": 6,
+          "mae_pct": -3.46,
+          "tp_price": 283.67,
+          "sl_price": null,
+          "rationale": "6M=+66.5%, vol=1.73x, bbw=71.0p"
+        },
+        {
+          "sym": "POONAWALLA",
+          "entry_date": "2026-12-15",
+          "entry": 525.35,
+          "last_price": 541.15,
+          "qty": 11,
+          "days_held": 6,
+          "mae_pct": -1.18,
+          "tp_price": 546.36,
+          "sl_price": null,
+          "rationale": "6M=+34.1%, vol=1.5x, bbw=5.2p"
+        },
+        {
+          "sym": "ATHERENERG",
+          "entry_date": "2026-12-17",
+          "entry": 2175.0,
+          "last_price": 2159.9,
+          "qty": 2,
+          "days_held": 4,
+          "mae_pct": -3.44,
+          "tp_price": 2262.0,
+          "sl_price": null,
+          "rationale": "6M=+117.9%, vol=2.42x, bbw=25.4p"
+        }
+      ],
+      "closed_trades": [
+        {
+          "strategy": "S2_MOM_TRIGGER_v1",
+          "sym": "GLENMARK",
+          "entry_date": "2026-12-15",
+          "exit_date": "2026-12-17",
+          "days_held": 2,
+          "entry": 3083.1,
+          "exit": 3206.42,
+          "qty": 2,
+          "reason": "TP_HIT",
+          "mae_pct": -0.78,
+          "gross_pnl": 246.64,
+          "fees": 36.18,
+          "fee_pct": 0.587,
+          "net_pnl": 210.46,
+          "net_pct": 3.41,
+          "fee_detail": {
+            "mode": "CNC",
+            "buy_value": 6166.2,
+            "sell_value": 6412.84,
+            "brokerage": 0.0,
+            "stt": 12.579,
+            "exchange_txn": 0.3736,
+            "sebi": 0.0126,
+            "stamp_duty": 0.9249,
+            "gst": 0.0695,
+            "dp_charge": 15.93,
+            "slippage": 6.2895,
+            "statutory_and_broker": 29.8896,
+            "total_cost": 36.1791,
+            "total_pct_of_buy": 0.5867
+          }
+        }
+      ],
+      "total_fees": 36.179100000000005,
+      "total_gross_pnl": 246.64000000000033,
+      "total_net_pnl": 210.46090000000032,
+      "equity_curve": [
+        {
+          "date": "2026-12-15",
+          "equity": 25000.0
+        },
+        {
+          "date": "2026-12-16",
+          "equity": 24835.62
+        },
+        {
+          "date": "2026-12-17",
+          "equity": 25216.54
+        },
+        {
+          "date": "2026-12-18",
+          "equity": 25379.43
+        },
+        {
+          "date": "2026-12-21",
+          "equity": 25255.87
+        },
+        {
+          "date": "2026-12-22",
+          "equity": 25029.46
+        },
+        {
+          "date": "2026-12-23",
+          "equity": 25196.12
+        }
+      ]
+    },
+    "S3_MOM_SL_CTRL_v1": {
+      "cash": 5116.704199999996,
+      "initial_capital": 25000.0,
+      "open_positions": [
+        {
+          "sym": "ATHERENERG",
+          "entry_date": "2026-12-18",
+          "entry": 2200.1,
+          "last_price": 2159.9,
+          "qty": 2,
+          "days_held": 3,
+          "mae_pct": -4.55,
+          "tp_price": 2266.1,
+          "sl_price": 2090.09,
+          "rationale": "6M=+122.2%, vol=1.75x, bbw=31.0p"
+        },
+        {
+          "sym": "LAURUSLABS",
+          "entry_date": "2026-12-22",
+          "entry": 2860.0,
+          "last_price": 2881.3,
+          "qty": 2,
+          "days_held": 1,
+          "mae_pct": -1.09,
+          "tp_price": 2945.8,
+          "sl_price": 2717.0,
+          "rationale": "6M=+102.5%, vol=2.67x, bbw=68.7p"
+        },
+        {
+          "sym": "KALYANKJIL",
+          "entry_date": "2026-12-23",
+          "entry": 715.9,
+          "last_price": 715.9,
+          "qty": 8,
+          "days_held": 0,
+          "mae_pct": 0.0,
+          "tp_price": 737.38,
+          "sl_price": 680.1,
+          "rationale": "6M=+88.6%, vol=1.06x, bbw=31.3p"
+        },
+        {
+          "sym": "SAILIFE",
+          "entry_date": "2026-12-23",
+          "entry": 2217.9,
+          "last_price": 2217.9,
+          "qty": 2,
+          "days_held": 0,
+          "mae_pct": 0.0,
+          "tp_price": 2284.44,
+          "sl_price": 2107.01,
+          "rationale": "6M=+84.5%, vol=1.42x, bbw=92.9p"
+        }
+      ],
+      "closed_trades": [
+        {
+          "strategy": "S3_MOM_SL_CTRL_v1",
+          "sym": "LAURUSLABS",
+          "entry_date": "2026-12-15",
+          "exit_date": "2026-12-16",
+          "days_held": 1,
+          "entry": 2826.5,
+          "exit": 2685.17,
+          "qty": 2,
+          "reason": "SL_HIT",
+          "mae_pct": -6.02,
+          "gross_pnl": -282.66,
+          "fees": 33.71,
+          "fee_pct": 0.596,
+          "net_pnl": -316.37,
+          "net_pct": -5.6,
+          "fee_detail": {
+            "mode": "CNC",
+            "buy_value": 5653.0,
+            "sell_value": 5370.34,
+            "brokerage": 0.0,
+            "stt": 11.0233,
+            "exchange_txn": 0.3274,
+            "sebi": 0.011,
+            "stamp_duty": 0.8479,
+            "gst": 0.0609,
+            "dp_charge": 15.93,
+            "slippage": 5.5117,
+            "statutory_and_broker": 28.2005,
+            "total_cost": 33.7122,
+            "total_pct_of_buy": 0.5964
+          }
+        },
+        {
+          "strategy": "S3_MOM_SL_CTRL_v1",
+          "sym": "ATHERENERG",
+          "entry_date": "2026-12-15",
+          "exit_date": "2026-12-17",
+          "days_held": 2,
+          "entry": 2061.0,
+          "exit": 2122.83,
+          "qty": 3,
+          "reason": "TP_HIT",
+          "mae_pct": -1.64,
+          "gross_pnl": 185.49,
+          "fees": 36.14,
+          "fee_pct": 0.584,
+          "net_pnl": 149.35,
+          "net_pct": 2.42,
+          "fee_detail": {
+            "mode": "CNC",
+            "buy_value": 6183.0,
+            "sell_value": 6368.49,
+            "brokerage": 0.0,
+            "stt": 12.5515,
+            "exchange_txn": 0.3728,
+            "sebi": 0.0126,
+            "stamp_duty": 0.9274,
+            "gst": 0.0694,
+            "dp_charge": 15.93,
+            "slippage": 6.2757,
+            "statutory_and_broker": 29.8637,
+            "total_cost": 36.1394,
+            "total_pct_of_buy": 0.5845
+          }
+        },
+        {
+          "strategy": "S3_MOM_SL_CTRL_v1",
+          "sym": "SAILIFE",
+          "entry_date": "2026-12-15",
+          "exit_date": "2026-12-17",
+          "days_held": 2,
+          "entry": 2076.3,
+          "exit": 2138.59,
+          "qty": 3,
+          "reason": "TP_HIT",
+          "mae_pct": -1.47,
+          "gross_pnl": 186.87,
+          "fees": 36.29,
+          "fee_pct": 0.583,
+          "net_pnl": 150.58,
+          "net_pct": 2.42,
+          "fee_detail": {
+            "mode": "CNC",
+            "buy_value": 6228.9,
+            "sell_value": 6415.77,
+            "brokerage": 0.0,
+            "stt": 12.6447,
+            "exchange_txn": 0.3755,
+            "sebi": 0.0126,
+            "stamp_duty": 0.9343,
+            "gst": 0.0699,
+            "dp_charge": 15.93,
+            "slippage": 6.3223,
+            "statutory_and_broker": 29.967,
+            "total_cost": 36.2893,
+            "total_pct_of_buy": 0.5826
+          }
+        },
+        {
+          "strategy": "S3_MOM_SL_CTRL_v1",
+          "sym": "LAURUSLABS",
+          "entry_date": "2026-12-16",
+          "exit_date": "2026-12-17",
+          "days_held": 1,
+          "entry": 2662.0,
+          "exit": 2741.86,
+          "qty": 2,
+          "reason": "TP_HIT",
+          "mae_pct": 0.0,
+          "gross_pnl": 159.72,
+          "fees": 33.33,
+          "fee_pct": 0.626,
+          "net_pnl": 126.39,
+          "net_pct": 2.37,
+          "fee_detail": {
+            "mode": "CNC",
+            "buy_value": 5324.0,
+            "sell_value": 5483.72,
+            "brokerage": 0.0,
+            "stt": 10.8077,
+            "exchange_txn": 0.321,
+            "sebi": 0.0108,
+            "stamp_duty": 0.7986,
+            "gst": 0.0597,
+            "dp_charge": 15.93,
+            "slippage": 5.4039,
+            "statutory_and_broker": 27.9278,
+            "total_cost": 33.3317,
+            "total_pct_of_buy": 0.6261
+          }
+        },
+        {
+          "strategy": "S3_MOM_SL_CTRL_v1",
+          "sym": "KALYANKJIL",
+          "entry_date": "2026-12-15",
+          "exit_date": "2026-12-18",
+          "days_held": 3,
+          "entry": 706.5,
+          "exit": 727.7,
+          "qty": 8,
+          "reason": "TP_HIT",
+          "mae_pct": -1.76,
+          "gross_pnl": 169.6,
+          "fees": 34.4,
+          "fee_pct": 0.609,
+          "net_pnl": 135.2,
+          "net_pct": 2.39,
+          "fee_detail": {
+            "mode": "CNC",
+            "buy_value": 5652.0,
+            "sell_value": 5821.6,
+            "brokerage": 0.0,
+            "stt": 11.4736,
+            "exchange_txn": 0.3408,
+            "sebi": 0.0115,
+            "stamp_duty": 0.8478,
+            "gst": 0.0634,
+            "dp_charge": 15.93,
+            "slippage": 5.7368,
+            "statutory_and_broker": 28.6671,
+            "total_cost": 34.4039,
+            "total_pct_of_buy": 0.6087
+          }
+        },
+        {
+          "strategy": "S3_MOM_SL_CTRL_v1",
+          "sym": "ATHERENERG",
+          "entry_date": "2026-12-17",
+          "exit_date": "2026-12-18",
+          "days_held": 1,
+          "entry": 2175.0,
+          "exit": 2240.25,
+          "qty": 2,
+          "reason": "TP_HIT",
+          "mae_pct": -1.68,
+          "gross_pnl": 130.5,
+          "fees": 30.15,
+          "fee_pct": 0.693,
+          "net_pnl": 100.35,
+          "net_pct": 2.31,
+          "fee_detail": {
+            "mode": "CNC",
+            "buy_value": 4350.0,
+            "sell_value": 4480.5,
+            "brokerage": 0.0,
+            "stt": 8.8305,
+            "exchange_txn": 0.2623,
+            "sebi": 0.0088,
+            "stamp_duty": 0.6525,
+            "gst": 0.0488,
+            "dp_charge": 15.93,
+            "slippage": 4.4153,
+            "statutory_and_broker": 25.7329,
+            "total_cost": 30.1482,
+            "total_pct_of_buy": 0.6931
+          }
+        },
+        {
+          "strategy": "S3_MOM_SL_CTRL_v1",
+          "sym": "KALYANKJIL",
+          "entry_date": "2026-12-18",
+          "exit_date": "2026-12-21",
+          "days_held": 1,
+          "entry": 725.8,
+          "exit": 689.51,
+          "qty": 8,
+          "reason": "SL_HIT",
+          "mae_pct": -6.31,
+          "gross_pnl": -290.32,
+          "fees": 34.19,
+          "fee_pct": 0.589,
+          "net_pnl": -324.51,
+          "net_pct": -5.59,
+          "fee_detail": {
+            "mode": "CNC",
+            "buy_value": 5806.4,
+            "sell_value": 5516.08,
+            "brokerage": 0.0,
+            "stt": 11.3225,
+            "exchange_txn": 0.3363,
+            "sebi": 0.0113,
+            "stamp_duty": 0.871,
+            "gst": 0.0626,
+            "dp_charge": 15.93,
+            "slippage": 5.6612,
+            "statutory_and_broker": 28.5337,
+            "total_cost": 34.1949,
+            "total_pct_of_buy": 0.5889
+          }
+        },
+        {
+          "strategy": "S3_MOM_SL_CTRL_v1",
+          "sym": "LAURUSLABS",
+          "entry_date": "2026-12-17",
+          "exit_date": "2026-12-22",
+          "days_held": 3,
+          "entry": 2745.0,
+          "exit": 2827.35,
+          "qty": 2,
+          "reason": "TP_HIT",
+          "mae_pct": -2.98,
+          "gross_pnl": 164.7,
+          "fees": 33.87,
+          "fee_pct": 0.617,
+          "net_pnl": 130.83,
+          "net_pct": 2.38,
+          "fee_detail": {
+            "mode": "CNC",
+            "buy_value": 5490.0,
+            "sell_value": 5654.7,
+            "brokerage": 0.0,
+            "stt": 11.1447,
+            "exchange_txn": 0.331,
+            "sebi": 0.0111,
+            "stamp_duty": 0.8235,
+            "gst": 0.0616,
+            "dp_charge": 15.93,
+            "slippage": 5.5724,
+            "statutory_and_broker": 28.3019,
+            "total_cost": 33.8743,
+            "total_pct_of_buy": 0.617
+          }
+        },
+        {
+          "strategy": "S3_MOM_SL_CTRL_v1",
+          "sym": "SAILIFE",
+          "entry_date": "2026-12-17",
+          "exit_date": "2026-12-23",
+          "days_held": 4,
+          "entry": 2157.0,
+          "exit": 2221.71,
+          "qty": 2,
+          "reason": "TP_HIT",
+          "mae_pct": -4.87,
+          "gross_pnl": 129.42,
+          "fees": 30.03,
+          "fee_pct": 0.696,
+          "net_pnl": 99.39,
+          "net_pct": 2.3,
+          "fee_detail": {
+            "mode": "CNC",
+            "buy_value": 4314.0,
+            "sell_value": 4443.42,
+            "brokerage": 0.0,
+            "stt": 8.7574,
+            "exchange_txn": 0.2601,
+            "sebi": 0.0088,
+            "stamp_duty": 0.6471,
+            "gst": 0.0484,
+            "dp_charge": 15.93,
+            "slippage": 4.3787,
+            "statutory_and_broker": 25.6518,
+            "total_cost": 30.0305,
+            "total_pct_of_buy": 0.6961
+          }
+        },
+        {
+          "strategy": "S3_MOM_SL_CTRL_v1",
+          "sym": "KALYANKJIL",
+          "entry_date": "2026-12-21",
+          "exit_date": "2026-12-23",
+          "days_held": 2,
+          "entry": 684.35,
+          "exit": 704.88,
+          "qty": 9,
+          "reason": "TP_HIT",
+          "mae_pct": 0.0,
+          "gross_pnl": 184.77,
+          "fees": 36.06,
+          "fee_pct": 0.585,
+          "net_pnl": 148.71,
+          "net_pct": 2.41,
+          "fee_detail": {
+            "mode": "CNC",
+            "buy_value": 6159.15,
+            "sell_value": 6343.92,
+            "brokerage": 0.0,
+            "stt": 12.5031,
+            "exchange_txn": 0.3713,
+            "sebi": 0.0125,
+            "stamp_duty": 0.9239,
+            "gst": 0.0691,
+            "dp_charge": 15.93,
+            "slippage": 6.2515,
+            "statutory_and_broker": 29.8099,
+            "total_cost": 36.0614,
+            "total_pct_of_buy": 0.5855
+          }
+        }
+      ],
+      "total_fees": 338.1858,
+      "total_gross_pnl": 738.0900000000001,
+      "total_net_pnl": 399.9042000000002,
+      "equity_curve": [
+        {
+          "date": "2026-12-15",
+          "equity": 25000.0
+        },
+        {
+          "date": "2026-12-16",
+          "equity": 24599.23
+        },
+        {
+          "date": "2026-12-17",
+          "equity": 25113.95
+        },
+        {
+          "date": "2026-12-18",
+          "equity": 25205.5
+        },
+        {
+          "date": "2026-12-21",
+          "equity": 24910.98
+        },
+        {
+          "date": "2026-12-22",
+          "equity": 25143.66
+        },
+        {
+          "date": "2026-12-23",
+          "equity": 25362.1
+        }
+      ]
+    },
+    "S4_FO_DUAL_v1": {
+      "cash": 0.0,
+      "initial_capital": 25000.0,
+      "open_positions": [
+        {
+          "sym": "NATIONALUM",
+          "entry_date": "2026-12-15",
+          "entry": 298.5,
+          "last_price": 292.5,
+          "leg_notional": 6250.0,
+          "days_held": 6,
+          "sl_l": 283.57,
+          "sl_s": 313.43,
+          "long_open": true,
+          "short_open": true,
+          "realized_pct": 0.0,
+          "best_ext": 298.5,
+          "rationale": "F&O proven=True, sq=True, rv20=32.1%"
+        },
+        {
+          "sym": "RVNL",
+          "entry_date": "2026-12-15",
+          "entry": 183.86,
+          "last_price": 184.08,
+          "leg_notional": 6250.0,
+          "days_held": 6,
+          "sl_l": 174.67,
+          "sl_s": 193.05,
+          "long_open": true,
+          "short_open": true,
+          "realized_pct": 0.0,
+          "best_ext": 183.86,
+          "rationale": "F&O proven=True, sq=True, rv20=26.2%"
+        }
+      ],
+      "closed_trades": [],
+      "total_fees": 0.0,
+      "total_gross_pnl": 0.0,
+      "total_net_pnl": 0.0,
+      "equity_curve": [
+        {
+          "date": "2026-12-15",
+          "equity": 25000.0
+        },
+        {
+          "date": "2026-12-16",
+          "equity": 25000.0
+        },
+        {
+          "date": "2026-12-17",
+          "equity": 25000.0
+        },
+        {
+          "date": "2026-12-18",
+          "equity": 25000.0
+        },
+        {
+          "date": "2026-12-21",
+          "equity": 25000.0
+        },
+        {
+          "date": "2026-12-22",
+          "equity": 25000.0
+        },
+        {
+          "date": "2026-12-23",
+          "equity": 25000.0
+        }
+      ]
+    }
+  },
+  "lessons": [
+    {
+      "date": "2026-12-15",
+      "note": "HOLDING/MONITORING: 14 active positions across 4 strategies. Nifty regime=BULL (>200DMA)."
+    },
+    {
+      "date": "2026-12-16",
+      "note": "LOSS POST-MORTEM: `LAURUSLABS` (S3_MOM_SL_CTRL_v1) lost \u20b9316.37 via `SL_HIT` (fees=\u20b933.71, 0.60% drag)."
+    },
+    {
+      "date": "2026-12-17",
+      "note": "FEE DRAG ALERT: Cumulative fees (\u20b9248.08) consume 28.6% of gross profit! Consider larger slot size (reduces \u20b915.93 DP share) or wider TP% (\u22654%)."
+    },
+    {
+      "date": "2026-12-17",
+      "note": "WIN EFFICIENCY: 6 winning trade(s) today; avg fee drag = 0.59%."
+    },
+    {
+      "date": "2026-12-18",
+      "note": "FEE DRAG ALERT: Cumulative fees (\u20b9377.18) consume 25.7% of gross profit! Consider larger slot size (reduces \u20b915.93 DP share) or wider TP% (\u22654%)."
+    },
+    {
+      "date": "2026-12-18",
+      "note": "WIN EFFICIENCY: 4 winning trade(s) today; avg fee drag = 0.65%."
+    },
+    {
+      "date": "2026-12-21",
+      "note": "LOSS POST-MORTEM: `KALYANKJIL` (S3_MOM_SL_CTRL_v1) lost \u20b9324.51 via `SL_HIT` (fees=\u20b934.19, 0.59% drag)."
+    },
+    {
+      "date": "2026-12-21",
+      "note": "FEE DRAG ALERT: Cumulative fees (\u20b9411.38) consume 34.9% of gross profit! Consider larger slot size (reduces \u20b915.93 DP share) or wider TP% (\u22654%)."
+    },
+    {
+      "date": "2026-12-22",
+      "note": "FEE DRAG ALERT: Cumulative fees (\u20b9445.25) consume 33.2% of gross profit! Consider larger slot size (reduces \u20b915.93 DP share) or wider TP% (\u22654%)."
+    },
+    {
+      "date": "2026-12-22",
+      "note": "WIN EFFICIENCY: 1 winning trade(s) today; avg fee drag = 0.62%."
+    },
+    {
+      "date": "2026-12-23",
+      "note": "FEE DRAG ALERT: Cumulative fees (\u20b9541.38) consume 30.3% of gross profit! Consider larger slot size (reduces \u20b915.93 DP share) or wider TP% (\u22654%)."
+    },
+    {
+      "date": "2026-12-23",
+      "note": "WIN EFFICIENCY: 3 winning trade(s) today; avg fee drag = 0.66%."
+    }
+  ]
+}
