@@ -1,0 +1,13 @@
+[
+  {
+    "gtt_id": "GTT-0001",
+    "created_utc": "2026-12-26T03:58:05+00:00",
+    "symbol": "PHOENIXLTD",
+    "side": "SELL",
+    "qty": 2,
+    "trigger_price": 2352.83,
+    "limit_price": 2350.0,
+    "strategy": "S2_WATCHLIST",
+    "status": "ACTIVE"
+  }
+]
